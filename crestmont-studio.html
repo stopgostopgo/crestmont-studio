@@ -22,7 +22,7 @@
 <script type="module">
 if(new URLSearchParams(location.search).get('page')!=='staff'){
  const accountRoute=new URLSearchParams(location.search).get('page')==='account';document.getElementById('home-content').hidden=accountRoute;document.getElementById('staff-content').hidden=true;document.getElementById('portal-content').hidden=!accountRoute;if(accountRoute)document.title='Sign in | Crestmont Studio';document.querySelectorAll('header a[href^="#"],footer a[href^="#"]').forEach(a=>a.href='/'+a.getAttribute('href'));
- const REGISTRATION_ENABLED=false;const initialAuthMode=new URLSearchParams(location.search).get('auth')==='signup'?'signup':'login'; const $=s=>document.querySelector(s),by=id=>document.getElementById(id);let db,user=null,isOwner=false,mode='login',recovering=false,refreshVersion=0;let data={profiles:[],projects:[],requests:[],bookings:[],invoices:[]};
+ const REGISTRATION_ENABLED=true;const initialAuthMode=new URLSearchParams(location.search).get('auth')==='signup'?'signup':'login'; const $=s=>document.querySelector(s),by=id=>document.getElementById(id);let db,user=null,isOwner=false,mode='login',recovering=false,refreshVersion=0;let data={profiles:[],projects:[],requests:[],bookings:[],invoices:[]};
  const PROJECT_STATES=['Discovery','Design','Development','Review','Launched','On hold'];
  function message(text,error=false){const x=by('portal-status');x.textContent=text;x.hidden=!text;x.classList.toggle('error',error)}
  const el=(tag,text,cls)=>{const x=document.createElement(tag);if(text!==undefined)x.textContent=text;if(cls)x.className=cls;return x};
