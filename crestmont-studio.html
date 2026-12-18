@@ -246,13 +246,41 @@ header nav a{padding:7px 6px}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}#designer{transform:none}}
 #home{background:#0b1717}#report{z-index:1}#lookup{scroll-margin-top:0}#lookup:not([hidden]){padding-bottom:0}#board .months{font-variant-numeric:tabular-nums}#search .stage{perspective:1000px}#designer{transform-origin:center top}#home .hint a{color:white}
 @media(max-width:680px){#report .label{font-size:11px}#board>.row{gap:5px}#board b{font-size:14px}}
+#lookup{width:min(840px,92%);padding-top:52px}
+#lookup h2{font-size:clamp(32px,5vw,54px)}
+#lookup .introText{color:#475b54;font-size:15px;max-width:555px;margin:-12px auto 25px}
+#lookup .audit{background:#101c19;border-radius:20px;padding:22px;color:#fff;text-align:left;margin:16px auto;overflow-wrap:anywhere}
+#lookup .audit p,#lookup #target p{color:#bfd0cb;font-size:14px;line-height:1.55;margin:10px 0}
+#lookup .audit small{color:#adddc6}
+#lookup .audit h3{font-size:25px;margin:12px 0}
+#lookup .audit button,#lookup #target button{white-space:normal}
+#lookup .audit textarea{font-size:15px;padding:13px;background:#07100e;border-radius:10px;height:90px;resize:vertical}
+#lookup .audit [hidden]{display:none}#lookup .audit a{display:inline-block;text-decoration:underline;text-underline-offset:4px;color:#ccf7e7;padding:8px 0}
+#lookup .audit summary{padding:10px 0}
+#lookup .rankGrid{display:grid;grid-template-columns:1fr 1.15fr;gap:20px;margin:14px 0}
+#lookup .stack{position:relative;min-height:240px;perspective:900px}
+#lookup .place{position:absolute;top:0;left:0;right:0;height:42px;display:flex;align-items:center;gap:14px;padding:0 12px;background:#20312b;border:1px solid #ffffff10;border-radius:10px;font-size:13px;transition:transform .95s cubic-bezier(.22,.85,.22,1),background .4s}
+.place span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#lookup .place.winner{z-index:1;background:#c7f4df;color:#102b20;box-shadow:0 8px 22px #0003;font-weight:600}
+#lookup .place b{min-width:24px;font-variant-numeric:tabular-nums}
+#lookup #change{font-size:34px;letter-spacing:-1px;margin:8px 0}
+#lookup .audit .guide{border-top:1px solid #ffffff20;padding-top:12px}
+#lookup #meter{height:3px;display:block;background:#396253;border-radius:4px;margin:14px 0;overflow:hidden}
+#meter:after{content:'';display:block;height:100%;background:#b8ebd4;transform:scaleX(var(--progress,0));transform-origin:left;transition:transform .65s}
+#lookup .sources{font-size:13px;color:#cef2dc;max-height:180px;overflow:auto}
+#lookup .audit button{margin:5px 5px 5px 0}
+#lookup .audit button:disabled{cursor:wait}
+#lookup .audit details{border-top:1px solid #ffffff23;margin-top:12px}
+#demoLink{background:none;padding:0;border:0;color:white;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:640px){#lookup .rankGrid{grid-template-columns:1fr}#lookup .audit{padding:16px}}
+
 </style>
 <header><a class=brand href="#"><svg viewBox="0 0 48 32"><path d="M1 28 18 4 34 28H1ZM12 28 31 2 47 28H34M12 13l6 3 5-4"/></svg>Crestmout</a><nav aria-label="Main"><a href="#home">Optimize search</a><a href="#search">Build your website</a><a href="#pricing">Pricing</a></nav><a class=pill href="mailto:crestmoutstudios@gmail.com">Contact ↗</a></header>
 <main id=home><small class=tag>Littleton, Colorado &nbsp; / &nbsp; Local SEO</small>
 <h1>Optimize your<br><em>searchability.</em></h1>
-<p>Using Ai overview to have your website pull up first</p>
-<form id=start><div class=row><svg viewBox="0 0 24 24" aria-hidden=true><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input required id=domain maxlength=255 inputmode=url autocapitalize=none spellcheck=false placeholder="yourwebsite.com" aria-label="Your website address"><button class=cta>Preview listing</button></div></form>
-<div class=hint>See a sample search result. No site scan or sign-up. &nbsp; <a href="#pricing">See pricing</a></div>
+<p>See where your website appears in Google AI Overview sources and explore a top-three goal.</p>
+<form id=start><div class=row><svg viewBox="0 0 24 24" aria-hidden=true><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input required id=domain maxlength=255 inputmode=url autocapitalize=none spellcheck=false placeholder="yourwebsite.com" aria-label="Your website address"><button class=cta>Check visibility</button></div></form>
+<div class=hint><button type=button id=demoLink>Try the Executive Barber demo</button> &nbsp; <a href="#pricing">See pricing</a></div>
 <a class=scroll href="#method">See how it works<b>↓</b></a></main>
 <div id=report><div id=board>
 <div class=row><b>Search performance</b><span class=label>Sample report</span></div>
@@ -264,11 +292,31 @@ header nav a{padding:7px 6px}
 <svg id=chart viewBox="0 0 1000 180" preserveAspectRatio="none" aria-hidden=true><defs><linearGradient id=wash x1="0" x2="0" y1="0" y2="1"><stop stop-color="#4ba77d" stop-opacity=".24"/><stop offset="1" stop-color="#4ba77d" stop-opacity=".01"/></linearGradient></defs><path id=area fill="url(#wash)"/><path id=trace pathLength="1"/></svg>
 <div class=months><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span></div>
 <p id=caption aria-live=polite></p></div></div>
-<div id=lookup hidden><small>Local search preview</small><h2>What would a customer<br><em>search for?</em></h2>
-<form id=target><div class=fields><label>What you offer<input id=service maxlength=68 placeholder="Landscape design"></label><label>City or neighborhood<input id=city maxlength=50 placeholder="Littleton, CO"></label></div>
+<div id=lookup hidden><small>Search visibility</small><h2>Where does your site <em>appear?</em></h2><p class=introText>Each search can show different sources. We count the order of links in one answer, separate from Google Maps rankings.</p>
+<form id=target><div class=fields><label>What you offer<input id=service required maxlength=68 placeholder="Landscape design"></label><label>City or neighborhood<input id=city required maxlength=50 placeholder="Littleton, CO"></label></div>
 <div class=snippet><div class=row><span id=host>example.com</span><small id=badge>Example</small></div><div id=beforeTitle>Basic title &nbsp; · &nbsp; Home | Your business</div><div id=result>Landscape design in Littleton, CO</div><div id=copy>The new title tells customers both the service and the area before they click.</div></div>
-<div class="row actions"><a id=edit href="#home">Add website</a><button class=cta>Compare plans</button></div></form><p>These are sample titles. Google may display a different one.</p></div>
+<div class="row actions"><a id=edit href="#home">Add website</a><button class=cta>Compare plans</button></div></form><p>These are sample titles. Google may display a different one.</p>
 
+<div class=audit id=citation>
+<small>Google AI Overview</small><h3 id=checkTitle>Check your sources</h3>
+<p id=checkNote role=status>Enter a service and city above to set your search.</p>
+<button type=button id=runCheck class=cta hidden>Check Google sources</button>
+<a id=googleLink target=_blank rel="noopener noreferrer" hidden>Open search on Google ↗</a>
+<div id=manual hidden><p>Open the AI Overview’s sources. Paste their website links below in the order shown, one per line. Leave out Maps, ads and regular search results.</p>
+<textarea id=linksBox aria-label="AI Overview source links" placeholder="https://first-source.com/page&#10;https://second-source.com/page" maxlength=12000></textarea>
+<button type=button id=compare class=cta>Find my site</button><button type=button id=absent>No AI Overview shown</button></div>
+<ol id=sourceList class=sources></ol>
+</div>
+<div class=audit id=simulation style="scroll-margin-top:120px">
+<small id=simulationType>Local listings · Example only</small>
+<div class=rankGrid><div><h3 id=simTitle>Executive Barber</h3><p id=simContext>Littleton, CO · From the supplied local listings</p>
+<div id=change>#5 → #3</div>
+<p id=simNote>This example shows a top-three goal, not a Google AI Overview result or a forecast.</p>
+<button type=button id=play class=cta>Play optimization</button></div>
+<div id=positions class=stack aria-live=off></div></div>
+<div class=guide><strong id=phase>What changes on the website?</strong><i id=meter></i><p id=explain aria-live=polite>See how clearer pages and better internal links could help customers find the business.</p></div>
+<details><summary>Where does llms.txt fit?</summary><p>An optional llms.txt file can point tools that read it to key pages. Google says it has no effect on search visibility or rankings.</p><a href="https://developers.google.com/search/updates#june-2026" target=_blank rel=noopener>Google Search guidance ↗</a></details>
+</div><button class=cta onclick="document.getElementById('pricing').scrollIntoView()">See optimization plans ↓</button></div>
 <div id=method class=light><small>How it works</small><h2>What changes <em>on your site?</em></h2><div class=steps>
 <div><small>01 / Access</small><h3>Fix blocked pages</h3><p>A service page can be live but hidden from search. We check for broken links and settings that keep Google out.</p></div>
 <div><small>02 / Page titles</small><h3>Name the service and city</h3><p>“Our Services” could mean anything. “Brake Repair in Littleton” gives drivers a reason to click. We update titles, headings and page copy to match.</p></div>
@@ -317,6 +365,7 @@ $('plans').innerHTML=plans.slice(0,2).map(([name,desc,price,a,b,c,icon],i)=>(i==
 function address(v){let u=new URL(v.includes('://')?v:'https://'+v);if(!/^https?:$/.test(u.protocol)||!u.hostname.includes('.')||u.username||u.password)throw Error();return u.origin}
 function terms(){return [$('service').value.trim(),$('city').value.trim()]}
 function refresh(){
+resetCheck()
 let [service,city]=terms(),sample=!service&&!city
 const host=site?new URL(site).hostname:''
 const demo=sample&&!host
@@ -334,7 +383,7 @@ $('domain').oninput=()=>{$('domain').setCustomValidity('');$('lookup').hidden=tr
 $('service').oninput=$('city').oninput=refresh
 $('start').onsubmit=e=>{e.preventDefault();try{site=address($('domain').value.trim())}catch{$('domain').setCustomValidity('Enter a website like example.com');$('domain').reportValidity();return}
 refresh();$('lookup').hidden=false;$('lookup').scrollIntoView();$('service').focus({preventScroll:true})}
-$('target').onsubmit=e=>{e.preventDefault();refresh();$('pricing').scrollIntoView()}
+$('target').onsubmit=e=>{e.preventDefault();if(!site){$('domain').focus();return}refresh();$('citation').scrollIntoView({block:'center'});if(automatic&&!$('runCheck').hidden)$('runCheck').click()}
 if(!reduced&&window.IntersectionObserver){const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.animate([{opacity:0,transform:"perspective(950px) translateY(56px) rotateX(12deg)"},{opacity:1,transform:"none"}],{duration:720,delay:Array.from(document.querySelectorAll("article")).indexOf(e.target)*85,easing:"cubic-bezier(.2,.75,.25,1)",fill:"backwards"});observer.unobserve(e.target)}}));document.querySelectorAll("article").forEach(a=>observer.observe(a))}
 const modal=$('modal'),content=$('content'),note=$('notice')
 $('close').onclick=()=>modal.close()
@@ -413,6 +462,170 @@ note.textContent=buy?'Checkout unavailable. No payment taken. ':'Delivery unconf
 let link=document.createElement('a');link.style.textDecoration='underline';link.textContent='Open an email draft';link.href='mailto:crestmoutstudios@gmail.com?subject='+encodeURIComponent(plans[i][0])+'&body='+encodeURIComponent([body.customer,body.email,body.project,body.focus||"",preview?JSON.stringify(body.design):''].join('\n'));note.append(link);form.querySelectorAll('button').forEach(b=>b.disabled=false)}
 }}
 if(location.search.includes('returned=1'))openPanel('Checkout','<h3>Check your email for payment confirmation.</h3>')
+const automatic=false
+let auditVersion=0,motionVersion=0,scenario
+function rootName(v){
+ try{
+ const u=new URL(v.includes('://')?v:'https://'+v)
+ if(!/^https?:$/.test(u.protocol)||!u.hostname.includes('.')||u.username||u.password)return ''
+ return u.hostname.toLowerCase().replace(/^www\./,'').replace(/\.$/,'')
+ }catch{return ''}
+}
+function rankOf(host,names){
+ const i=names.findIndex(n=>n===host||n.endsWith('.'+host))
+ return i<0?null:i+1
+}
+function resetCheck(){
+ if(typeof window==='undefined')return
+ auditVersion++
+ const [service,city]=terms(),ready=!!(site&&service&&city)
+ $('target').querySelector('button').textContent=automatic?'Check sources ↓':'Continue ↓'
+ $('checkTitle').textContent=site?rootName(site):'Check your sources'
+ $('checkNote').textContent=ready?(automatic?'Check one US English search for “'+service+' in '+city+'”.':'Manual check · Search for “'+service+' in '+city+'” and copy the source links.'):'Enter your service and city to check this domain.'
+ $('runCheck').hidden=!ready||!automatic
+ $('runCheck').disabled=false
+ $('googleLink').hidden=!ready
+ $('googleLink').href='https://www.google.com/search?q='+encodeURIComponent(service+' in '+city)
+ $('manual').hidden=!ready
+ $('linksBox').value=''
+ $('sourceList').replaceChildren()
+ demo()
+}
+function drawRows(after){
+ const {rank,goal}=scenario
+ const nodes=Array.from($('positions').children)
+ nodes.forEach((node,i)=>{
+ let pos=Number(node.dataset.original)
+ const active=pos===rank
+ if(after)pos=active?goal:pos>=goal&&pos<rank?pos+1:pos
+ node.firstChild.textContent='#'+pos
+ node.style.transform='translate3d(0,'+((after?(active?goal-1:i+1>=goal&&i< nodes.length-1&&i+1<rank?i+1:i):i)*48)+'px,'+(active&&after?18:0)+'px)'
+ })
+}
+function buildRows(){
+ const {rank,goal,names}=scenario
+ const stack=$('positions')
+ stack.replaceChildren()
+ const count=Math.min(6,names.length)
+ stack.style.minHeight=count*48+'px'
+ const order=Array.from({length:count},(_,i)=>i+1)
+ if(rank>count)order[count-1]=rank
+ order.forEach((pos,i)=>{
+ const node=document.createElement('div')
+ node.className='place'+(pos===rank?' winner':'')
+ node.dataset.original=pos
+ const n=document.createElement('b'),label=document.createElement('span')
+ label.textContent=names[pos-1];node.append(n,label);stack.append(node)
+ })
+ $('change').textContent=rank===goal?'#'+rank+' · Top three':'#'+rank+' → #'+goal
+ drawRows(false)
+}
+function setupScenario(names,rank,example){
+ motionVersion++
+ scenario={names,rank,goal:Math.min(rank,3),example}
+ $('simulationType').textContent=example?'Local listings · Example only':'AI Overview sources · What if?'
+ $('simTitle').textContent=names[rank-1]
+ $('simContext').textContent=example?'Littleton, CO · Local listing example':terms().join(' · ')
+ $('simNote').textContent=example?'This local listing shows a possible move from fifth to third. It is not a live AI Overview.':rank<=3?'Already in the first three links for this snapshot. The goal is to stay visible.':'Your source position and a top-three goal. This is a scenario, not a prediction.'
+ $('phase').textContent='What changes on the website?'
+ $('explain').textContent='See the steps behind this example. Search results can stay the same or move in either direction.'
+ $('meter').style.setProperty('--progress','0')
+ $('play').textContent='Play optimization'
+ buildRows()
+}
+function demo(){
+ setupScenario(['Fresco Barbershop','The Barber Den','Strictly Biz Barbershop','Novo Barbers','Executive Barber'],5,true)
+}
+function showSources(names,origin){
+ const host=rootName(site),rank=rankOf(host,names)
+ $('sourceList').replaceChildren()
+ names.forEach(name=>{
+ const li=document.createElement('li')
+ li.textContent=name
+ $('sourceList').append(li)
+ })
+ $('checkTitle').textContent=rank?host+' · Source #'+rank:host+' · Not listed'
+ $('checkNote').textContent=origin+' · '+names.length+' source links. '+(rank?'First matching link in this answer.':'No match in these links. No position assigned.')
+ if(rank){setupScenario(names,rank,false);$('simulation').scrollIntoView({block:'center'});playScenario()}
+ else demo()
+}
+function playScenario(){
+ const token=++motionVersion
+ const {rank,goal}=scenario
+ const [service,city]=scenario.example?['Barber','Littleton, CO']:terms()
+ const steps=[
+ ['01 / Rewrite the service page','Replace “Home” with “'+service+' in '+city+'”. Explain services, prices and booking in readable text.'],
+ ['02 / Connect the pages','Link the homepage to the service and location pages. Check that those pages can be indexed.'],
+ ['03 / Optional llms.txt','List the main pages for tools that use this file. This step has no effect on Google ranking.'],
+ [goal===rank?'Top-three position':'Illustrative top-three goal','The movement is illustrative. Repeat the same search later to measure any real change.']
+ ]
+ drawRows(false)
+ $('play').textContent='Replay'
+ function phase(i){
+ if(token!==motionVersion)return
+ $('phase').textContent=steps[i][0]
+ $('explain').textContent=steps[i][1]
+ $('meter').style.setProperty('--progress',String((i+1)/4))
+ if(i===3)drawRows(true)
+ else setTimeout(()=>phase(i+1),2600)
+ }
+ if(reduced){
+ $('phase').textContent='Optimization steps'
+ $('explain').textContent=steps.map(x=>x[1]).join(' ')
+ $('meter').style.setProperty('--progress','1')
+ drawRows(true)
+ }else phase(0)
+}
+$('play').onclick=playScenario
+$('demoLink').onclick=()=>{
+ if($('lookup').hidden) resetCheck()
+ $('lookup').hidden=false
+ demo()
+ $('simulation').scrollIntoView({block:'center'})
+ playScenario()
+}
+$('compare').onclick=()=>{
+ const lines=$('linksBox').value.trim().split(/\s+/).filter(Boolean)
+ const names=lines.map(rootName)
+ if(!names.length||names.some(n=>!n||n==='google.com'))return $('checkNote').textContent='Paste direct website URLs, one per line, in the order Google displayed them.'
+ auditVersion++
+ $('runCheck').disabled=false
+ showSources(names,'From your pasted links')
+}
+$('absent').onclick=()=>{
+ auditVersion++
+ $('runCheck').disabled=false
+ $('sourceList').replaceChildren()
+ $('checkTitle').textContent='No AI Overview reported'
+ $('checkNote').textContent='There is no citation position for this search. Try another phrase.'
+ demo()
+}
+$('runCheck').onclick=async()=>{
+ const token=++auditVersion
+ $('runCheck').disabled=true
+ $('checkTitle').textContent='Checking sources…'
+ $('sourceList').replaceChildren()
+ demo()
+ try{
+ const [service,city]=terms()
+ const result=await api('overview',{service,city})
+ if(token!==auditVersion)return
+ if(result.status==='absent'){
+ $('checkTitle').textContent='No AI Overview returned'
+ $('checkNote').textContent='No position is available for this search.'
+ }else{
+ const names=result.links.map(rootName)
+ if(!names.length||names.some(n=>!n))throw Error()
+ showSources(names,'US English · '+new Date(result.checked).toLocaleString())
+ }
+ }catch{
+ if(token===auditVersion){
+ $('checkTitle').textContent='Automatic lookup unavailable'
+ $('checkNote').textContent='Use the Google link and paste the sources below to check this search manually.'
+ }
+ }finally{if(token===auditVersion)$('runCheck').disabled=false}
+}
+
 if(typeof window!=='undefined'){
 const header=document.querySelector('header'),links=[...header.querySelectorAll('nav a')],board=$('board'),report=$('report')
 const charts=[
