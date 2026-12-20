@@ -308,7 +308,44 @@ header nav a{padding:7px 6px}
 #home #overview:not([hidden]),#home #target:not([hidden]){transform-origin:top;animation:unfold .55s cubic-bezier(.2,.75,.2,1) backwards}
 @keyframes unfold{from{opacity:0;transform:perspective(920px) translateY(-22px) rotateX(-15deg);clip-path:inset(0 0 85% round 18px)}to{opacity:1;transform:none;clip-path:inset(0 0 0 round 18px)}}
 @media(max-width:700px){#home .rankGrid{grid-template-columns:1fr;gap:8px}#home #simulation{padding:14px}#home #simulation .top{flex-wrap:wrap;gap:6px}#home #simulation .top small{font-size:9px}#home .place{font-size:14px}#home #lookup p{font-size:13px}}
-</style>
+
+#home #lookup{width:min(980px,100%);scroll-margin-top:85px}
+#home #simulation{scroll-margin-top:85px}
+#home #simulation .rankGrid{grid-template-columns:minmax(0,580px) minmax(230px,1fr);gap:22px}
+#home #simulation h3#simTitle{font:500 28px/1.25 Arial,sans-serif;letter-spacing:-.9px;margin:19px 0 4px;color:#e8eaed}
+#home #simulation #simContext{font-size:13px;color:#bdc1c6}
+#home #simulation .listings .place{background:#202124;color:#bdc1c6;height:145px;top:0;border:none;gap:10px;padding:8px 10px 8px 16px;line-height:22px;font:14px/22px Arial,sans-serif;letter-spacing:0;transition:transform 1.25s cubic-bezier(.2,.8,.2,1),background .6s,box-shadow .6s}
+#home #simulation .listings .place.winner{background:#242c32;box-shadow:inset 3px 0 #8ab4f8}
+#home #simulation .listings.risen .winner{background:#223831;box-shadow:inset 3px 0 #9be5be,0 8px 26px #0004}
+#home #simulation .listings .place:after,#home #simulation .listings .place b{display:none}
+#home #simulation .listings span{font-weight:400;white-space:normal}
+.bizName{font:500 18px/25px Arial,sans-serif;color:#e8eaed;letter-spacing:-.45px}
+.bizName,.bizLine{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stars{color:transparent;background:linear-gradient(90deg,#fbbc04 var(--score),#74777b var(--score));background-clip:text;font-size:15px;letter-spacing:-.6px}
+.bizLine .open,.goal{color:#81c995}.bizLine .closed{color:#f6aea9}
+.quote{padding-left:22px;position:relative;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;line-height:20px}
+.quote:before{content:'';position:absolute;left:0;top:3px;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 50% 34%,#aecbfa 21%,transparent 23%),radial-gradient(circle at 50% 100%,#aecbfa 35%,transparent 37%),#4285f4}
+#home #simulation .bizLine a.phone{display:inline;padding:0;color:inherit;text-decoration:none}
+.bizActions{display:flex;justify-content:flex-end;gap:10px}
+#home #simulation .bizActions a{display:grid;justify-items:center;gap:7px;min-width:68px;text-decoration:none;color:#e8eaed;font:600 14px/18px Arial,sans-serif}
+.bizActions i{display:grid;place-items:center;border:1px solid #46494e;border-radius:50%;width:44px;height:44px;color:#aecbfa}
+.bizActions a:hover i{background:#394452}
+#home #simulation .bizActions svg{width:20px;height:20px}
+#home #simulation #importBox{border-top:1px solid #ffffff24;margin-top:10px}
+#importBox textarea,#importBox input{width:100%;display:block;margin:10px 0;color:white;background:#16171a;padding:12px;border:1px solid #ffffff38;border-radius:10px}
+#home #simulation .story{min-width:0}
+@media(max-width:940px){#home #simulation .rankGrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){
+#home #simulation .listings .place{height:193px;display:block;padding:6px 9px;font-size:13px;line-height:19px}
+#home #simulation .listings .bizActions{justify-content:start;gap:14px}
+#home #simulation .bizActions a{display:flex;padding:6px 0;font-size:12px;min-width:0;gap:4px}
+.bizActions i{width:26px;height:26px}
+#home #simulation .bizActions svg{width:15px;height:15px}
+.bizName{font-size:17px}
+#home #simulation .listings .place>span{display:block}
+}
+@media(prefers-reduced-motion:reduce){#home #simulation .listings .place{transition:none}}
+#home #simulation #pasteBusiness{background:transparent;color:#aecbfa;font-size:14px;padding:7px 12px}#home #simulation #openGoogle{font-size:14px;color:#aecbfa}#home #simulation .listings .place{right:0;left:0;width:auto}#home #simulation .listings .place>span{min-width:0}#home #simulation .bizActions{flex-shrink:0}</style>
 <header><a class=brand href="#"><svg viewBox="0 0 48 32"><path d="M1 28 18 4 34 28H1ZM12 28 31 2 47 28H34M12 13l6 3 5-4"/></svg>Crestmout</a><nav aria-label="Main"><a href="#home">Optimize search</a><a href="#search">Build your website</a><a href="#pricing">Pricing</a></nav><a class=pill href="mailto:crestmoutstudios@gmail.com">Contact ↗</a></header>
 <main id=home><small class=tag>Littleton, Colorado &nbsp; / &nbsp; Local SEO</small>
 <h1>Optimize your<br><em>searchability.</em></h1>
@@ -322,13 +359,18 @@ header nav a{padding:7px 6px}
 <div class=audit id=simulation>
 <div class="row top"><strong class=ai><svg viewBox="0 0 24 24" aria-hidden=true><path fill="#88b5ff" stroke="none" d="M12 0Q13 11 24 12Q13 13 12 24Q11 13 0 12Q11 11 12 0"/></svg>AI Overview</strong><small id=simulationType></small></div>
 <h3 id=simTitle></h3><p id=simContext></p>
-<div class=rankGrid><div id=positions class=stack></div><div class=story>
+<a id=openGoogle target=_blank rel=noopener>Search Google ↗</a> <button type=button id=pasteBusiness>Use my results</button><div class=rankGrid><div id=positions class=stack></div><div class=story>
 <div id=change></div><p id=simNote></p><div class=guide><strong id=phase>What changes on the website?</strong><i id=meter></i><p id=explain aria-live=polite>See how clearer pages and better internal links could help customers find the business.</p></div>
 <details><summary>Where does llms.txt fit?</summary><p>An optional llms.txt file can point tools that read it to key pages. Google says it has no effect on search visibility or rankings.</p><a href="https://developers.google.com/search/updates#june-2026" target=_blank rel=noopener>Google Search guidance ↗</a></details>
 
 <button type=button id=play>Replay</button></div></div>
 <div class="row actions"><button id=backFields type=button>← Edit search</button><a class=cta href="#pricing">See plans →</a></div>
 <a id=realSearch target=_blank rel="noopener noreferrer">View actual results on Google ↗</a>
+<details id=importBox><summary>Use your Google Businesses results</summary>
+<p>Open the Google search above and copy the Businesses section, including names and ratings. Leave out ads. Your pasted results stay in this tab.</p>
+<textarea id=localText maxlength=16000 aria-label="Google business results" placeholder="Paste business listings here"></textarea>
+<input id=localName maxlength=100 placeholder="Your business name as shown on Google" aria-label="Business name">
+<button class=cta type=button id=importLocal>Animate results ↑</button><p id=localError role=status></p></details>
 <details id=checkDetails><summary>Check the sources in your Google result</summary><div class=audit id=citation>
 <small>Google AI Overview</small><h3 id=checkTitle>Check your sources</h3>
 <p id=checkNote role=status>Enter a service and city above to set your search.</p>
@@ -426,7 +468,7 @@ $('target').onsubmit=e=>{
  $('target').hidden=true
  $('overview').hidden=false
  $('checkDetails').open=false
- $('realSearch').href=$('googleLink').href
+ $('realSearch').href=$('googleLink').href; $('openGoogle').href=$('googleLink').href
  $('lookup').scrollIntoView({block:'start'})
  playScenario()
  if(automatic&&!$('runCheck').hidden)$('runCheck').click()
@@ -540,11 +582,111 @@ function resetCheck(){
  $('googleLink').hidden=!ready
  $('googleLink').href='https://www.google.com/search?q='+encodeURIComponent(service+' in '+city)
  $('manual').hidden=!ready
- $('linksBox').value=''
+ $('localText').value=$('localName').value=$('localError').textContent='';$('importBox').open=false; $('linksBox').value=''
  $('sourceList').replaceChildren()
  demo()
 }
+
+const localSample=[
+ {title:"Kingsmen Haircuts for Men",rating:4.6,reviews:573,years:"7+",hours:"Open · Closes 5 PM",phone:"(303) 973-0840",review:"Excellent attention to the cut details…",booking:"https://getsquire.com/discover/barbershop/kingsmen-haircuts-for-men-littleton-littleton",website:"https://kingsmenbarbers.com/",address:"9032 W Ken Caryl Ave A3 Littleton CO 80128"},
+ {title:"Fresco Barbershop",rating:5,reviews:486,hours:"Closed · Opens 10 AM Mon",phone:"(720) 778-7260",review:"A phenomenal cut, great atmosphere…",booking:"https://www.vagaro.com/googlemap/U2FsdGVkX18Zoo4uUAwqC7v-isZRE~3tN0h8eh8Praw=/services",website:"https://www.frescobarbershop.com/",address:"191 W Mineral Ave #130 Littleton CO 80120"},
+ {title:"Floyd’s 99 Barbershop",rating:4.2,reviews:897,years:"20+",hours:"Open · Closes 6 PM",phone:"(303) 954-0515",review:"The best haircut/fade and beard trim…",booking:"https://floyds.mytime.com/express_checkout/297/913",website:"https://www.floydsbarbershop.com/southwest-plaza/",address:"5132 S Wadsworth Blvd Ste 100 Littleton CO 80123"}
+].map(c=>({...c,type:'Barber shop',location:'Littleton, CO'}))
+function readBusinesses(raw){
+ const lines=raw.replace(/[\u200b-\u200f]/g,'').split(/\n|\t/).map(v=>v.trim()).filter(v=>v&&!/^(Businesses|Schedule|Website|Directions|Book online|Call|More places|Save|Share)$/i.test(v))
+ const cards=[]
+ let title='',skip=false
+ for(let i=0;i<lines.length&&cards.length<8;i++){
+ const line=lines[i]
+ if(/^(Sponsored|Ad)\b/i.test(line)){skip=true;continue}
+ const match=line.match(/^([0-5](?:\.\d)?)\s*[★☆\s]*\(([\d,.]+[KM]?)\)\s*·?\s*(.*)$/i)
+ if(!match){title=line;continue}
+ if(skip||!title){skip=false;continue}
+ const c={title,rating:+match[1],reviews:match[2],type:match[3]}
+ for(let j=i+1;j<Math.min(i+6,lines.length);j++){
+ const s=lines[j]
+ if(/^Sponsored/i.test(s)||/^([0-5](?:\.\d)?)\s*[★☆\s]*\(/.test(lines[j+1]||''))break
+ if(/^["“]/.test(s)){c.review=s.replace(/^["“]|["”]$/g,'');break}
+ if(/^(Open|Closed|Closes|Opens|\(\d{3}\))/i.test(s)){c.hours=s;continue}
+ if(j===i+1)c.location=s
+ }
+ cards.push(c)
+ }
+ return cards
+}
+function businessPanel(cards,caption,selected='',sample=false){
+ cards=cards.slice(0,8)
+ const host=rootName(site)
+ let hit=cards.findIndex(c=>rootName(c.website||'')&&rankOf(host,[rootName(c.website)]))
+ if(selected.trim())hit=cards.findIndex(c=>c.title.toLowerCase()===selected.trim().toLowerCase())
+ const missing=hit<0
+ if(missing){
+ const executive=sample&&host==='executivebarberco.com'
+ cards.push({title:executive?'Executive Barber':selected.trim()||host,website:'https://'+host,location:terms()[1],type:terms()[0],candidate:true})
+ hit=cards.length-1
+ }
+ setupScenario(cards.map(c=>c.title),hit+1,true)
+ scenario.cards=cards
+ scenario.goal=Math.min(3,hit+1)
+ $('simulationType').textContent=caption
+ $('simTitle').textContent='Businesses'
+ $('simNote').textContent=(missing?'No matching listing identified. ':'Local listing order only. ')+'The move is a possible goal. AI Overview citations are counted separately.'
+ $('change').textContent=missing?'Goal · #'+scenario.goal:hit<3?'#'+(hit+1)+' · Top three':'#'+(hit+1)+' → #3'
+ $('positions').className='stack listings'
+ buildRows()
+}
+const symbols={
+ Schedule:'M4 5h16v15H4z M8 3v4m8-4v4M4 10h16m-10 4h4v3h-4z',
+ Website:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2Q3 12 12 22Q21 12 12 2',
+ Directions:'M12 1 23 12 12 23 1 12Z M8 16v-5h8m-3-3 3 3-3 3'}
+function decorate(node,c){
+ function add(parent,tag,cls,value){
+ const el=document.createElement(tag);el.className=cls;el.textContent=value??'';parent.append(el);return el
+ }
+ const info=node.children[1]
+ info.textContent=''
+ add(info,'div','bizName',c.title)
+ const meta=add(info,'div','bizLine')
+ if(c.rating){
+ add(meta,'span','',Number(c.rating).toFixed(1)+' ')
+ const stars=add(meta,'span','stars','★★★★★')
+ stars.style.setProperty('--score',Number(c.rating)*20+'%')
+ }
+ add(meta,'span','',[(c.reviews!=null?' ('+c.reviews+')':''),c.type].filter(Boolean).join(' · '))
+ add(info,'div','bizLine',[c.years?c.years+' years in business':'',c.location||c.address].filter(Boolean).join(' · '))
+ const line=add(info,'div','bizLine')
+ const hours=c.hours||''
+ const status=hours.match(/^(Open|Closed)\b/i)?.[0]||''
+ add(line,'span',status.toLowerCase(),status)
+ add(line,'span','',hours.slice(status.length))
+ if(c.phone)add(line,'a','phone',(hours?' · ':'')+c.phone).href='tel:'+c.phone.replace(/[^\d+]/g,'')
+ if(c.review)add(info,'div','quote','“'+c.review+'”')
+ if(c.candidate)add(info,'div','goal','Your site · Illustrative placement')
+ const actions=add(node,'div','bizActions')
+ for(const [label,url] of Object.entries({Schedule:c.booking,Website:c.website,Directions:c.candidate?'':'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(c.title+' '+(c.address||c.location||terms()[1]))})){
+ if(typeof url!=='string'||!/^https?:\/\//i.test(url)||!rootName(url))continue
+ const link=add(actions,'a','')
+ link.href=url;link.target='_blank';link.rel='noopener noreferrer'
+ link.innerHTML='<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="'+symbols[label]+'"/></svg></i>'+label
+ }
+}
+$('pasteBusiness').onclick=()=>{$('importBox').open=true;$('localText').focus();$('importBox').scrollIntoView({block:'center'})}
+$('importLocal').onclick=()=>{
+ const cards=readBusinesses($('localText').value)
+ if(!cards.length){$('localError').textContent='Copy the business names and ratings together, including the review counts in parentheses.';return}
+ auditVersion++;$('runCheck').disabled=false
+ $('localError').textContent=''
+ businessPanel(cards,'Pasted listings · Illustration',$('localName').value)
+ $('importBox').open=false
+ $('simulation').scrollIntoView({block:'start'})
+ playScenario()
+}
+
+function rowStep(){return scenario.cards?(window.innerWidth<=620?200:150):64}
 function drawRows(after){
+ scenario.after=after
+ if(scenario.cards){$('positions').className='stack listings'+(after?' risen':'');$('positions').style.minHeight=scenario.cards.length*rowStep()+'px'}
+
  const {rank,goal}=scenario
  const nodes=Array.from($('positions').children)
  nodes.forEach((node,i)=>{
@@ -552,14 +694,14 @@ function drawRows(after){
  const active=pos===rank
  if(after)pos=active?goal:pos>=goal&&pos<rank?pos+1:pos
  node.firstChild.textContent='#'+pos
- node.style.transform='translate3d(0,'+((after?(active?goal-1:i+1>=goal&&i< nodes.length-1&&i+1<rank?i+1:i):i)*64)+'px,'+(active&&after?18:0)+'px)'
+ node.style.transform='translate3d(0,'+((after?(active?goal-1:i+1>=goal&&i< nodes.length-1&&i+1<rank?i+1:i):i)*rowStep())+'px,'+(active&&after?18:0)+'px)'
  })
 }
 function buildRows(){
  const {rank,goal,names}=scenario
  const stack=$('positions')
  stack.replaceChildren()
- const count=Math.min(6,names.length)
+ const count=scenario.cards?names.length:Math.min(6,names.length)
  stack.style.minHeight=count*64+'px'
  const order=Array.from({length:count},(_,i)=>i+1)
  if(rank>count)order[count-1]=rank
@@ -571,14 +713,14 @@ function buildRows(){
  label.textContent=names[pos-1]
  const detail=document.createElement('em')
  detail.textContent=scenario.example?terms().join(' · '):'Source link'
- label.append(detail);node.append(n,label);stack.append(node)
+ label.append(detail);node.append(n,label);stack.append(node);if(scenario.cards)decorate(node,scenario.cards[i])
  })
- $('change').textContent=rank===goal?'#'+rank+' · Top three':'#'+rank+' → #'+goal
+ if(!scenario.cards)$('change').textContent=rank===goal?'#'+rank+' · Top three':'#'+rank+' → #'+goal
  drawRows(false)
 }
 function setupScenario(names,rank,example){
  motionVersion++
- scenario={names,rank,goal:Math.min(rank,3),example}
+ $('positions').className='stack';scenario={names,rank,goal:Math.min(rank,3),example}
  $('simulationType').textContent=example?'Simulated example':'Source order · Scenario'
  $('simTitle').textContent=example?'Businesses':'Sources'
  $('simContext').textContent=terms().join(' · ')
@@ -590,9 +732,14 @@ function setupScenario(names,rank,example){
  buildRows()
 }
 function demo(){
- const barber=rootName(site||'')==='executivebarberco.com'&&/barber/i.test(terms()[0])&&/littleton/i.test(terms()[1])
+ const barber=!!site&&/barber/i.test(terms()[0])&&/littleton/i.test(terms()[1])
  const name=rootName(site||'')||'Your website'
- setupScenario(barber?['Fresco Barbershop','Richie Barbershop','Collective Barbershop','Novo Barbers','Executive Barber']:['Local business A','Local business B','Local business C','Local business D',name],5,true)
+ if(barber&&/^barber$/i.test(terms()[0])&&/^littleton(,? (co|colorado))?$/i.test(terms()[1])){
+ businessPanel(localSample,'Google snapshot · Dec 20, 2026','',true)
+ $('simContext').textContent='Barber in Littleton, CO · AI Overview mentioned Kingsmen, Fresco and Floyd’s.'
+ return
+ }
+ setupScenario(['Local business A','Local business B','Local business C','Local business D',name],5,true)
 }
 function showSources(names,origin){
  const host=rootName(site),rank=rankOf(host,names)
@@ -669,6 +816,14 @@ $('runCheck').onclick=async()=>{
  const [service,city]=terms()
  const result=await api('overview',{service,city})
  if(token!==auditVersion)return
+ if(result.places?.length){
+ const names=(result.links||[]).map(rootName)
+ if(names.length)showSources(names,'Google · '+new Date(result.checked).toLocaleString())
+ businessPanel(result.places,'Google · '+new Date(result.checked).toLocaleString())
+ $('simContext').textContent=terms().join(' · ')+' · '+(names.length?$('checkTitle').textContent+' in AI Overview sources':'No AI Overview sources returned')
+ playScenario()
+ return
+ }
  if(result.status==='absent'){
  $('checkTitle').textContent='No AI Overview returned'
  $('checkNote').textContent='No position is available for this search.'
@@ -686,6 +841,7 @@ $('runCheck').onclick=async()=>{
 }
 
 if(typeof window!=='undefined'){
+window.addEventListener?.('resize',()=>{if(scenario?.cards)drawRows(scenario.after)})
 const header=document.querySelector('header'),links=[...header.querySelectorAll('nav a')],board=$('board'),report=$('report')
 const charts=[
 ['M0 156 C90 155 110 90 200 120 S340 105 400 94 S510 122 600 78 S740 70 800 60 S920 22 1000 18','Clicks show how often people opened the website from search results.'],
